@@ -29,7 +29,11 @@ jobs:
           sudo apt-get install -y \
             libcurl4-openssl-dev \
             libssl-dev \
-            libxml2-dev
+            libxml2-dev \
+            libgdal-dev \
+            libproj-dev \
+            libgeos-dev \
+            libudunits2-dev
           
       - name: Install rsconnect
         run: |
@@ -46,7 +50,7 @@ jobs:
       # Installs all R packages needed
       - name: Install R Package Dependencies
         run: |
-          Rscript -e 'install.packages(c("remotes","bcmaps","bslib", "dplyr", "fresh", "geojsonsf", "ggplot2", "httr", "leaflet", "lubridate", "lutz","plotly", "purrr", "readr", "readxl", "rvest", "scales", "sf", "shiny", "shinydashboard", "stringr", "tidyr"))'
+          Rscript -e 'install.packages(c("remotes", "sf", "bcmaps","bslib", "dplyr", "fresh", "geojsonsf", "ggplot2", "httr", "leaflet", "lubridate", "lutz","plotly", "purrr", "readr", "readxl", "rvest", "scales", "shiny", "shinydashboard", "stringr", "tidyr"))'
 
       - name: Install R Package Dependencies
         env:
